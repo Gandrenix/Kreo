@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KREO - Nutrición Inteligente y Científica</title>
+    
+    <!-- Fuentes de Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:ital,wght@0,700;0,900;1,900&display=swap" rel="stylesheet">
+    
+    <!-- Integración de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Configuración de Tailwind Personalizada -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            green: '#B5FF00',    // Acento principal
+                            orange: '#FF6B00',   // Acento secundario
+                            dark: '#050505',     // Fondo principal
+                            card: '#111111',     // Fondo de tarjetas
+                            border: '#222222',   // Bordes sutiles
+                            whey: '#ef4444'      // Color negativo para la comparativa
+                        }
+                    },
+                    fontFamily: {
+                        inter: ['Inter', 'sans-serif'],
+                        montserrat: ['Montserrat', 'sans-serif'],
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'float-delayed': 'float 6s ease-in-out 3s infinite',
+                        'pulse-glow': 'pulseGlow 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-15px)' },
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { opacity: 0.4, transform: 'scale(1)' },
+                            '50%': { opacity: 0.7, transform: 'scale(1.05)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Estilos Personalizados y Animaciones Base -->
+    <style>
+        /* Scrollbar premium */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #050505; }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #FF6B00; }
+        
+        body {
+            background-color: #050505;
+            color: #e4e4e7; /* zinc-200 */
+        }
+
+        /* Glassmorphism mejorado */
+        .glass-panel {
+            background: rgba(17, 17, 17, 0.6);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+        }
+        
+        .glass-card-hover {
+            transition: all 0.4s ease;
+        }
+        .glass-card-hover:hover {
+            transform: translateY(-5px);
+            border-color: rgba(181, 255, 0, 0.3);
+            box-shadow: 0 10px 40px -10px rgba(181, 255, 0, 0.15);
+            background: rgba(25, 25, 25, 0.8);
+        }
+
+        /* Textos con gradientes */
+        .text-gradient-green {
+            background: linear-gradient(to right, #B5FF00, #4ade80);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .text-gradient-orange {
+            background: linear-gradient(to right, #FF6B00, #fbbf24);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Clases de animación al hacer scroll (JS) */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Clip path para sellos octagonales */
+        .clip-octagon {
+            clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%);
+        }
+    </style>
+</head>
+<body class="font-inter antialiased selection:bg-brand-orange selection:text-white overflow-x-hidden">
+
+    <!-- NAVEGACIÓN -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 border-b border-white/5 bg-brand-dark/80 backdrop-blur-md">
+        <div class="max-w-[1400px] mx-auto px-6 md:px-12 py-4 flex items-center justify-between">
+            
+            <!-- Logo -->
+            <a href="#" class="flex flex-col items-start leading-none group relative z-50">
+                <h1 class="text-3xl md:text-4xl font-black italic tracking-tighter text-white transition-transform group-hover:scale-105 font-montserrat">
+                    KR<span class="text-brand-green">E</span>O
+                </h1>
+                <span class="text-[0.6rem] font-bold tracking-[0.25em] mt-1 text-brand-orange opacity-90 transition-opacity">NUTRICIÓN INTELIGENTE</span>
+            </a>
+
+            <!-- Enlaces Desktop -->
+            <div class="hidden lg:flex space-x-8 text-xs font-bold tracking-widest text-zinc-400 uppercase">
+                <a href="#inicio" class="text-white relative after:content-[''] after:absolute after:-bottom-2 after:left-0 after:w-full after:h-0.5 after:bg-brand-green transition-colors">INICIO</a>
+                <a href="#beneficios" class="hover:text-white relative after:content-[''] after:absolute after:-bottom-2 after:left-0 after:w-0 after:h-0.5 after:bg-brand-orange hover:after:w-full after:transition-all after:duration-300 transition-colors">BENEFICIOS</a>
+                <a href="#ciencia" class="hover:text-white relative after:content-[''] after:absolute after:-bottom-2 after:left-0 after:w-0 after:h-0.5 after:bg-brand-green hover:after:w-full after:transition-all after:duration-300 transition-colors">CIENCIA</a>
+                <a href="#nutricion" class="hover:text-white relative after:content-[''] after:absolute after:-bottom-2 after:left-0 after:w-0 after:h-0.5 after:bg-brand-orange hover:after:w-full after:transition-all after:duration-300 transition-colors">TABLAS & DOSIS</a>
+                <a href="#ingredientes" class="hover:text-white relative after:content-[''] after:absolute after:-bottom-2 after:left-0 after:w-0 after:h-0.5 after:bg-brand-green hover:after:w-full after:transition-all after:duration-300 transition-colors">FÓRMULA</a>
+            </div>
+
+            <!-- Botones de Acción -->
+            <div class="flex items-center space-x-4 md:space-x-6 z-50">
+                <a href="#nutricion" class="hidden md:flex px-5 py-2.5 text-xs font-bold bg-white text-black rounded uppercase tracking-wider hover:bg-brand-green transition-colors shadow-[0_0_15px_rgba(181,255,0,0.2)]">
+                    Ver Etiqueta
+                </a>
+                
+                <!-- Botón Menú Móvil -->
+                <button id="mobile-menu-btn" class="lg:hidden text-white hover:text-brand-green transition-colors focus:outline-none">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="menu-icon"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menú Móvil Desplegable -->
+        <div id="mobile-menu" class="fixed inset-0 bg-brand-dark/95 backdrop-blur-xl z-40 transform translate-x-full transition-transform duration-300 lg:hidden flex flex-col justify-center items-center space-y-8">
+            <a href="#inicio" class="mobile-link text-2xl font-montserrat font-black uppercase tracking-widest text-white hover:text-brand-green">Inicio</a>
+            <a href="#beneficios" class="mobile-link text-2xl font-montserrat font-black uppercase tracking-widest text-white hover:text-brand-orange">Beneficios</a>
+            <a href="#ciencia" class="mobile-link text-2xl font-montserrat font-black uppercase tracking-widest text-white hover:text-brand-green">Ciencia y Dossier</a>
+            <a href="#nutricion" class="mobile-link text-2xl font-montserrat font-black uppercase tracking-widest text-white hover:text-brand-orange">Tablas Nutricionales</a>
+            <a href="#ingredientes" class="mobile-link text-2xl font-montserrat font-black uppercase tracking-widest text-white hover:text-brand-green">La Fórmula</a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header id="inicio" class="relative pt-32 pb-20 lg:pt-40 lg:pb-32 px-6 md:px-12 min-h-[95vh] flex items-center overflow-hidden">
+        
+        <!-- Fondos y Gradientes -->
+        <div class="absolute inset-0 z-0">
+            <div class="absolute top-0 left-[-10%] w-[500px] h-[500px] bg-brand-green/10 rounded-full blur-[120px] animate-pulse-glow"></div>
+            <div class="absolute bottom-0 right-[-10%] w-[600px] h-[600px] bg-brand-orange/10 rounded-full blur-[150px] animate-pulse-glow" style="animation-delay: 2s;"></div>
+            <div class="absolute inset-0 opacity-[0.03]" style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 30px 30px;"></div>
+        </div>
+
+        <div class="max-w-[1400px] mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 relative z-10">
+            
+            <!-- Texto Principal (Columna Izquierda 7/12) -->
+            <div class="lg:col-span-7 flex flex-col justify-center reveal">
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-brand-orange/30 bg-brand-orange/10 w-fit mb-6 shadow-[0_0_15px_rgba(255,107,0,0.2)]">
+                    <span class="w-2 h-2 rounded-full bg-brand-orange animate-pulse"></span>
+                    <span class="text-[10px] sm:text-xs font-bold tracking-[0.2em] text-brand-orange uppercase">DIAAS 1.45 • Albúmina Pura</span>
+                </div>
+                
+                <h2 class="text-5xl sm:text-6xl md:text-7xl font-black leading-[0.95] tracking-tighter mb-4 uppercase font-montserrat text-white">
+                    El Ecosistema <br>
+                    <span class="text-gradient-green">Nutricional</span><br>
+                    Definitivo.
+                </h2>
+                
+                <p class="mt-6 text-zinc-400 max-w-xl text-base md:text-lg leading-relaxed font-light">
+                    Kreo no es solo proteína. Basado en un <strong class="text-white">62.97% de albúmina deshidratada</strong>, nuestra matriz alimentaria de liberación sostenida garantiza recuperación muscular, neuroplasticidad y energía constante para jóvenes atletas y competidores de élite.
+                </p>
+                
+                <div class="mt-10 flex flex-col sm:flex-row gap-4">
+                    <a href="#ciencia" class="px-8 py-4 font-black text-black uppercase text-sm tracking-widest rounded transition-all duration-300 bg-brand-green hover:bg-white shadow-[0_0_20px_rgba(181,255,0,0.2)] hover:shadow-[0_0_30px_rgba(255,255,255,0.4)] flex items-center justify-center gap-2 group">
+                        Conoce la Ciencia
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="group-hover:translate-x-1 transition-transform"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                    </a>
+                    <a href="#nutricion" class="px-8 py-4 font-bold text-white uppercase text-sm tracking-widest rounded border border-brand-border hover:border-brand-orange hover:bg-brand-orange/5 transition-all duration-300 flex items-center justify-center">
+                        Ver Dosis (40g/60g)
+                    </a>
+                </div>
+            </div>
+
+            <!-- Elemento Visual Premium (Columna Derecha 5/12) -->
+            <div class="lg:col-span-5 relative flex justify-center items-center mt-10 lg:mt-0 reveal">
+                
+                <!-- Tarjeta Principal Flotante -->
+                <div class="relative w-full max-w-[380px] glass-panel rounded-2xl p-[1px] border-brand-green/20 shadow-2xl animate-float z-20">
+                    <div class="bg-brand-card rounded-2xl p-8 relative overflow-hidden">
+                        
+                        <!-- Header de la tarjeta -->
+                        <div class="flex justify-between items-start mb-8">
+                            <div>
+                                <h3 class="text-3xl font-black italic tracking-tighter text-white font-montserrat">
+                                    KR<span class="text-brand-orange">E</span>O
+                                </h3>
+                                <p class="text-[10px] text-zinc-500 font-bold tracking-[0.2em] uppercase mt-1">Chocolate Suizo</p>
+                            </div>
+                            <div class="w-10 h-10 rounded-full border border-brand-border flex items-center justify-center bg-brand-dark">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF6B00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>
+                            </div>
+                        </div>
+
+                        <!-- Data Fuerte (Max Performance 60g) -->
+                        <div class="space-y-6 relative z-10">
+                            <!-- Macro Principal -->
+                            <div class="flex items-end justify-between border-b border-white/10 pb-4">
+                                <div>
+                                    <span class="text-6xl font-black text-white font-montserrat tracking-tighter">33.6<span class="text-2xl text-brand-green">g</span></span>
+                                    <p class="text-[10px] text-zinc-400 font-bold tracking-widest uppercase mt-1">Proteína Pura (Dosis Adulta)</p>
+                                </div>
+                                <div class="text-right pb-2">
+                                    <span class="text-2xl font-bold text-white">222<span class="text-sm text-brand-orange ml-1">kcal</span></span>
+                                </div>
+                            </div>
+                            
+                            <!-- Grid de Specs -->
+                            <div class="grid grid-cols-3 gap-4 pt-2">
+                                <div class="flex flex-col">
+                                    <span class="text-white font-bold text-xl">0<span class="text-sm text-zinc-500">g</span></span>
+                                    <span class="text-[9px] text-zinc-500 uppercase tracking-widest mt-1">Grasas Trans</span>
+                                </div>
+                                <div class="flex flex-col border-l border-white/10 pl-4">
+                                    <span class="text-white font-bold text-xl">142<span class="text-sm text-zinc-500">mg</span></span>
+                                    <span class="text-[9px] text-zinc-500 uppercase tracking-widest mt-1">Calcio Ad.</span>
+                                </div>
+                                <div class="flex flex-col border-l border-white/10 pl-4">
+                                    <span class="text-white font-bold text-xl">507<span class="text-sm text-zinc-500">mg</span></span>
+                                    <span class="text-[9px] text-zinc-500 uppercase tracking-widest mt-1">Sodio Nat.</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Brillo decorativo fondo tarjeta -->
+                        <div class="absolute -bottom-16 -right-16 w-48 h-48 bg-brand-green/10 rounded-full blur-[40px] pointer-events-none"></div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta secundaria Flotante (Efecto Matriz) -->
+                <div class="absolute -left-4 md:-left-12 bottom-10 glass-panel p-4 rounded-xl border border-white/10 animate-float-delayed z-30 hidden sm:flex items-center gap-3 shadow-xl">
+                    <div class="w-10 h-10 rounded-full bg-brand-orange/20 flex items-center justify-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FF6B00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-sm font-bold text-white leading-tight">Absorción Lenta</span>
+                        <span class="text-[10px] text-zinc-400 uppercase tracking-wider">Hasta 4-6 Horas</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- BENEFICIOS HOLÍSTICOS (Integrado y actualizado científicamente) -->
+    <section id="beneficios" class="relative bg-brand-dark border-t border-brand-border py-24">
+        <div class="max-w-[1400px] mx-auto px-6 md:px-12">
+            
+            <div class="text-center mb-16 reveal">
+                <span class="text-brand-green text-xs font-bold tracking-[0.2em] uppercase mb-3 block">Modulador Epigenético</span>
+                <h2 class="text-3xl md:text-5xl font-black uppercase tracking-tighter text-white font-montserrat">La Base del <span class="text-gradient-orange">Rendimiento Total</span></h2>
+                <p class="text-zinc-400 mt-4 max-w-2xl mx-auto text-sm md:text-base leading-relaxed">
+                    Formulado con albúmina premium, rica en glicoproteínas bioactivas y fortificada con fosfato tricálcico. Un entorno nutricional diseñado para el desarrollo físico y mental del deportista.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-10">
+                
+                <!-- Tarjeta 1: Neuroplasticidad -->
+                <div class="glass-panel p-8 rounded-2xl glass-card-hover group reveal">
+                    <div class="w-14 h-14 rounded-xl bg-[#111] border border-brand-border flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 group-hover:border-brand-orange">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FF6B00" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 2.5 2.5 0 0 1-2.28-4.16 2.5 2.5 0 0 1 1.07-4.22A2.5 2.5 0 0 1 5.5 5.5 2.5 2.5 0 0 1 9.5 2Z"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 2.5 2.5 0 0 0 2.28-4.16 2.5 2.5 0 0 0-1.07-4.22 2.5 2.5 0 0 0-2.63-2.98 2.5 2.5 0 0 0-4-3.5Z"/></svg>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-3 tracking-tight">Neuroplasticidad & Enfoque</h4>
+                    <p class="text-zinc-400 text-sm leading-relaxed mb-3">Alta concentración de <strong>L-Tirosina y L-Triptófano</strong>, precursores directos de dopamina y serotonina. Vitales para el desarrollo cognitivo y decisiones rápidas en la cancha.</p>
+                </div>
+
+                <!-- Tarjeta 2: Osteomuscular -->
+                <div class="glass-panel p-8 rounded-2xl glass-card-hover group reveal" style="transition-delay: 100ms;">
+                    <div class="w-14 h-14 rounded-xl bg-[#111] border border-brand-border flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 group-hover:border-brand-green">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#B5FF00" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="m17 5-5-3-5 3"/><path d="m17 19-5 3-5-3"/><path d="M2 12h20"/><path d="m5 7-3 5 3 5"/><path d="m19 7 3 5-3 5"/></svg>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-3 tracking-tight">Estructura Osteomuscular</h4>
+                    <p class="text-zinc-400 text-sm leading-relaxed mb-3">Sinergia entre la albúmina y el <strong>Fosfato Tricálcico</strong> añadido. Provee el calcio elemental y la señalización para la calcificación ósea y prevención de fracturas por estrés.</p>
+                </div>
+
+                <!-- Tarjeta 3: Inmunidad y Recuperación -->
+                <div class="glass-panel p-8 rounded-2xl glass-card-hover group reveal" style="transition-delay: 200ms;">
+                    <div class="w-14 h-14 rounded-xl bg-[#111] border border-brand-border flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 group-hover:border-brand-orange">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FF6B00" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-3 tracking-tight">Barrera Inmunológica</h4>
+                    <p class="text-zinc-400 text-sm leading-relaxed mb-3">Contiene glicoproteínas exclusivas (<strong>Ovotransferrina y Lisozima</strong>) que actúan como antimicrobianos y antioxidantes, previniendo el estrés oxidativo y el intestino permeable.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CIENCIA Y FISIOLOGÍA (Dossier + Comparativa) -->
+    <section id="ciencia" class="bg-[#030303] py-24 px-6 md:px-12 relative overflow-hidden border-t border-brand-border">
+        <div class="max-w-[1400px] mx-auto">
+            
+            <div class="text-center mb-16 md:mb-20 reveal">
+                <span class="text-brand-orange text-xs font-bold tracking-[0.2em] uppercase mb-3 block">Evidencia Fisiológica Molecular</span>
+                <h2 class="text-3xl md:text-5xl font-black uppercase tracking-tighter text-white font-montserrat">Superior al <span class="text-gradient-green">Lactosuero</span> (Whey)</h2>
+                <p class="text-zinc-400 mt-6 max-w-3xl mx-auto text-sm md:text-base leading-relaxed">
+                    A diferencia de la absorción hiper-rápida y efímera de la Whey Protein, KREO utiliza el <strong>Efecto Matriz</strong> de la albúmina de huevo (PDCAAS 1.0 / DIAAS 1.45). Esto optimiza la retención de nitrógeno a través de una translocación prolongada del complejo anabólico <strong>mTORC1 hacia el lisosoma</strong>.
+                </p>
+            </div>
+
+            <!-- Tabla Comparativa Visual (Whey vs Kreo) -->
+            <div class="max-w-4xl mx-auto glass-panel rounded-2xl overflow-hidden mb-16 reveal border border-brand-border shadow-2xl">
+                <!-- Header Tabla -->
+                <div class="grid grid-cols-3 bg-[#0a0a0a] border-b border-brand-border p-4 md:p-6 text-center">
+                    <div class="text-left flex items-center pl-2">
+                        <span class="text-xs md:text-sm font-bold text-zinc-500 uppercase tracking-widest">Parámetro Metabólico</span>
+                    </div>
+                    <div>
+                        <span class="text-sm md:text-lg font-black text-white font-montserrat tracking-tight block">Lactosuero (Whey)</span>
+                        <span class="text-[10px] text-zinc-500 uppercase tracking-wider">Aislado común</span>
+                    </div>
+                    <div class="bg-brand-green/10 -m-4 md:-m-6 p-4 md:p-6 border-b-2 border-brand-green relative">
+                        <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-brand-green text-black text-[9px] font-bold px-2 py-0.5 rounded uppercase tracking-widest whitespace-nowrap shadow-lg">El Estándar de Oro</div>
+                        <span class="text-sm md:text-lg font-black text-brand-green font-montserrat tracking-tight block mt-2">Albúmina KREO</span>
+                        <span class="text-[10px] text-brand-green/70 uppercase tracking-wider">Efecto Matriz</span>
+                    </div>
+                </div>
+
+                <!-- Filas Tabla -->
+                <div class="grid grid-cols-3 border-b border-white/5 p-4 md:p-6 text-sm items-center hover:bg-white/[0.02] transition-colors">
+                    <div class="text-zinc-300 font-medium pl-2">Velocidad de Vaciamiento</div>
+                    <div class="text-center text-zinc-500">Ultrarrápida (30 - 60 min)</div>
+                    <div class="text-center text-brand-green font-bold bg-brand-green/5 -m-4 md:-m-6 p-4 md:p-6 h-full flex items-center justify-center">Sostenida (120 - 180 min)</div>
+                </div>
+                
+                <div class="grid grid-cols-3 border-b border-white/5 p-4 md:p-6 text-sm items-center hover:bg-white/[0.02] transition-colors">
+                    <div class="text-zinc-300 font-medium pl-2">Cinética de Aminoacidemia</div>
+                    <div class="text-center text-zinc-500">Pico agudo y efímero</div>
+                    <div class="text-center text-brand-green font-bold bg-brand-green/5 -m-4 md:-m-6 p-4 md:p-6 h-full flex items-center justify-center">Elevación estable y constante</div>
+                </div>
+
+                <div class="grid grid-cols-3 border-b border-white/5 p-4 md:p-6 text-sm items-center hover:bg-white/[0.02] transition-colors">
+                    <div class="text-zinc-300 font-medium pl-2">Tasa de Oxidación Hepática</div>
+                    <div class="text-center text-brand-whey font-bold">Muy Alta (desperdicio)</div>
+                    <div class="text-center text-brand-green font-bold bg-brand-green/5 -m-4 md:-m-6 p-4 md:p-6 h-full flex items-center justify-center">Baja (utilización eficiente)</div>
+                </div>
+
+                <div class="grid grid-cols-3 p-4 md:p-6 text-sm items-center hover:bg-white/[0.02] transition-colors">
+                    <div class="text-zinc-300 font-medium pl-2">Balance de Nitrógeno</div>
+                    <div class="text-center text-zinc-500">Positivo a muy corto plazo</div>
+                    <div class="text-center text-brand-orange font-bold bg-brand-green/5 -m-4 md:-m-6 p-4 md:p-6 h-full flex items-center justify-center border-b-2 border-brand-green">Anticatabólico Prolongado</div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- TABLA NUTRICIONAL INTERACTIVA (Formato INVIMA 40g vs 60g) -->
+    <section id="nutricion" class="py-24 px-6 md:px-12 bg-brand-card relative border-t border-brand-border overflow-hidden">
+        
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-brand-green/5 via-brand-dark to-brand-dark pointer-events-none"></div>
+
+        <div class="max-w-[1300px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 relative z-10 items-center">
+            
+            <!-- Etiqueta Nutricional Visual (Con Toggle de Porciones) -->
+            <div class="order-2 lg:order-1 flex flex-col items-center reveal">
+                
+                <!-- Toggle Switch -->
+                <div class="flex bg-black p-1 rounded-full border border-brand-border mb-8 shadow-xl">
+                    <button id="btn-40g" class="px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all duration-300 bg-transparent text-white hover:text-brand-orange focus:outline-none">
+                        Jóvenes Atletas (40g)
+                    </button>
+                    <button id="btn-60g" class="px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all duration-300 bg-brand-green text-black shadow-[0_0_10px_rgba(181,255,0,0.3)] focus:outline-none">
+                        Adultos (60g)
+                    </button>
+                </div>
+
+                <!-- CONTENEDOR TABLAS -->
+                <div class="relative w-full max-w-md">
+                    
+                    <!-- TABLA 60g (Default Activa) -->
+                    <div id="table-60g" class="w-full bg-white text-black p-6 md:p-8 font-inter border-4 border-brand-green/80 shadow-[0_0_40px_rgba(181,255,0,0.15)] rounded-sm transition-opacity duration-300">
+                        <h2 class="text-3xl font-black mb-1 border-b-[6px] border-black pb-2 tracking-tight">Información Nutricional</h2>
+                        <div class="flex justify-between items-end border-b-4 border-black pb-1 mb-2 mt-2 font-bold">
+                            <div>
+                                <p class="text-sm">Tamaño de porción</p>
+                                <p class="text-sm">Porciones por envase (1000g)</p>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-base text-brand-orange">1 dosificador (60 g)</p>
+                                <p class="text-base">Aprox. 16.6</p>
+                            </div>
+                        </div>
+
+                        <div class="flex font-bold border-b border-black text-xs md:text-sm py-1">
+                            <div class="w-1/2"></div>
+                            <div class="w-1/4 text-center">Por 100g</div>
+                            <div class="w-1/4 text-right">Por 60g</div>
+                        </div>
+
+                        <div class="space-y-0.5 text-sm">
+                            <div class="flex border-b-[3px] border-black py-1 font-black text-lg">
+                                <div class="w-1/2">Calorías (kcal)</div>
+                                <div class="w-1/4 text-center">370</div>
+                                <div class="w-1/4 text-right">222</div>
+                            </div>
+                            <div class="flex border-b border-black py-1 font-bold">
+                                <div class="w-1/2">Grasa Total</div>
+                                <div class="w-1/4 text-center">3.7 g</div>
+                                <div class="w-1/4 text-right">2.2 g</div>
+                            </div>
+                            <div class="flex border-b border-black py-1 text-zinc-700 pl-4">
+                                <div class="w-1/2">Grasa saturada</div>
+                                <div class="w-1/4 text-center">1.4 g</div>
+                                <div class="w-1/4 text-right">0.8 g</div>
+                            </div>
+                            <div class="flex border-b-[3px] border-black py-1 text-zinc-700 pl-4">
+                                <div class="w-1/2">Grasa trans</div>
+                                <div class="w-1/4 text-center">0 mg</div>
+                                <div class="w-1/4 text-right">0 mg</div>
+                            </div>
+                            <div class="flex border-b border-black py-1 font-bold">
+                                <div class="w-1/2">Carbohidratos totales</div>
+                                <div class="w-1/4 text-center">34 g</div>
+                                <div class="w-1/4 text-right">20.4 g</div>
+                            </div>
+                            <div class="flex border-b border-black py-1 text-zinc-700 pl-4">
+                                <div class="w-1/2">Fibra dietaria</div>
+                                <div class="w-1/4 text-center">4.2 g</div>
+                                <div class="w-1/4 text-right">2.5 g</div>
+                            </div>
+                            <div class="flex border-b border-black py-1 text-zinc-700 pl-4">
+                                <div class="w-1/2">Azúcares totales</div>
+                                <div class="w-1/4 text-center">15 g</div>
+                                <div class="w-1/4 text-right">9 g</div>
+                            </div>
+                            <div class="flex border-b-[3px] border-black py-1 text-zinc-700 pl-4">
+                                <div class="w-1/2">Azúcares añadidos</div>
+                                <div class="w-1/4 text-center">12 g</div>
+                                <div class="w-1/4 text-right">7.2 g</div>
+                            </div>
+                            <div class="flex border-b-[3px] border-black py-2 font-black text-lg bg-zinc-100">
+                                <div class="w-1/2">Proteína</div>
+                                <div class="w-1/4 text-center">56 g</div>
+                                <div class="w-1/4 text-right text-brand-orange">33.6 g</div>
+                            </div>
+                            <div class="flex border-b border-black py-1 font-bold">
+                                <div class="w-1/2">Sodio</div>
+                                <div class="w-1/4 text-center">845 mg</div>
+                                <div class="w-1/4 text-right">507 mg</div>
+                            </div>
+                            <div class="flex border-b border-black py-1">
+                                <div class="w-1/2">Calcio</div>
+                                <div class="w-1/4 text-center">236 mg</div>
+                                <div class="w-1/4 text-right">142 mg</div>
+                            </div>
+                            <div class="flex border-b border-black py-1">
+                                <div class="w-1/2">Vitamina A</div>
+                                <div class="w-1/4 text-center">8.8 µg</div>
+                                <div class="w-1/4 text-right">5.3 µg</div>
+                            </div>
+                            <div class="flex border-b border-black py-1">
+                                <div class="w-1/2">Hierro</div>
+                                <div class="w-1/4 text-center">1.9 mg</div>
+                                <div class="w-1/4 text-right">1.1 mg</div>
+                            </div>
+                            <div class="flex border-b border-black py-1">
+                                <div class="w-1/2">Zinc</div>
+                                <div class="w-1/4 text-center">0.5 mg</div>
+                                <div class="w-1/4 text-right">0.3 mg</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TABLA 40g (Solucionado: se eliminó 'absolute top-0 left-0' para mantener el flujo del DOM) -->
+                    <div id="table-40g" class="hidden w-full bg-white text-black p-6 md:p-8 font-inter border-4 border-brand-orange/80 shadow-[0_0_40px_rgba(255,107,0,0.15)] rounded-sm transition-opacity duration-300">
+                        <h2 class="text-3xl font-black mb-1 border-b-[6px] border-black pb-2 tracking-tight">Información Nutricional</h2>
+                        <div class="flex justify-between items-end border-b-4 border-black pb-1 mb-2 mt-2 font-bold">
+                            <div>
+                                <p class="text-sm">Tamaño de porción</p>
+                                <p class="text-sm">Porciones por envase (1000g)</p>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-base text-brand-green">1 unidad (40 g)</p>
+                                <p class="text-base">25</p>
+                            </div>
+                        </div>
+
+                        <div class="flex font-bold border-b border-black text-xs md:text-sm py-1">
+                            <div class="w-1/2"></div>
+                            <div class="w-1/4 text-center">Por 100g</div>
+                            <div class="w-1/4 text-right">Por 40g</div>
+                        </div>
+
+                        <div class="space-y-0.5 text-sm">
+                            <div class="flex border-b-[3px] border-black py-1 font-black text-lg">
+                                <div class="w-1/2">Calorías (kcal)</div>
+                                <div class="w-1/4 text-center">370</div>
+                                <div class="w-1/4 text-right">148</div>
+                            </div>
+                            <div class="flex border-b border-black py-1 font-bold">
+                                <div class="w-1/2">Grasa Total</div>
+                                <div class="w-1/4 text-center">3.7 g</div>
+                                <div class="w-1/4 text-right">1.5 g</div>
+                            </div>
+                            <div class="flex border-b border-black py-1 text-zinc-700 pl-4">
+                                <div class="w-1/2">Grasa saturada</div>
+                                <div class="w-1/4 text-center">1.4 g</div>
+                                <div class="w-1/4 text-right">0.6 g</div>
+                            </div>
+                            <div class="flex border-b-[3px] border-black py-1 text-zinc-700 pl-4">
+                                <div class="w-1/2">Grasa trans</div>
+                                <div class="w-1/4 text-center">0 mg</div>
+                                <div class="w-1/4 text-right">0 mg</div>
+                            </div>
+                            <div class="flex border-b border-black py-1 font-bold">
+                                <div class="w-1/2">Carbohidratos totales</div>
+                                <div class="w-1/4 text-center">34 g</div>
+                                <div class="w-1/4 text-right">13.6 g</div>
+                            </div>
+                            <div class="flex border-b border-black py-1 text-zinc-700 pl-4">
+                                <div class="w-1/2">Fibra dietaria</div>
+                                <div class="w-1/4 text-center">4.2 g</div>
+                                <div class="w-1/4 text-right">1.7 g</div>
+                            </div>
+                            <div class="flex border-b border-black py-1 text-zinc-700 pl-4">
+                                <div class="w-1/2">Azúcares totales</div>
+                                <div class="w-1/4 text-center">15 g</div>
+                                <div class="w-1/4 text-right">6 g</div>
+                            </div>
+                            <div class="flex border-b-[3px] border-black py-1 text-zinc-700 pl-4">
+                                <div class="w-1/2">Azúcares añadidos</div>
+                                <div class="w-1/4 text-center">12 g</div>
+                                <div class="w-1/4 text-right">4.8 g</div>
+                            </div>
+                            <div class="flex border-b-[3px] border-black py-2 font-black text-lg bg-zinc-100">
+                                <div class="w-1/2">Proteína</div>
+                                <div class="w-1/4 text-center">56 g</div>
+                                <div class="w-1/4 text-right text-brand-orange">22.4 g</div>
+                            </div>
+                            <div class="flex border-b border-black py-1 font-bold">
+                                <div class="w-1/2">Sodio</div>
+                                <div class="w-1/4 text-center">845 mg</div>
+                                <div class="w-1/4 text-right">338 mg</div>
+                            </div>
+                            <div class="flex border-b border-black py-1">
+                                <div class="w-1/2">Calcio</div>
+                                <div class="w-1/4 text-center">236 mg</div>
+                                <div class="w-1/4 text-right">94 mg</div>
+                            </div>
+                            <div class="flex border-b border-black py-1">
+                                <div class="w-1/2">Vitamina A</div>
+                                <div class="w-1/4 text-center">8.8 µg</div>
+                                <div class="w-1/4 text-right">3.5 µg</div>
+                            </div>
+                            <div class="flex border-b border-black py-1">
+                                <div class="w-1/2">Hierro</div>
+                                <div class="w-1/4 text-center">1.9 mg</div>
+                                <div class="w-1/4 text-right">0.8 mg</div>
+                            </div>
+                            <div class="flex border-b border-black py-1">
+                                <div class="w-1/2">Zinc</div>
+                                <div class="w-1/4 text-center">0.5 mg</div>
+                                <div class="w-1/4 text-right">0.2 mg</div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Explicación Textual y Sellos -->
+            <div class="order-1 lg:order-2 reveal">
+                <h2 class="text-3xl md:text-5xl font-black uppercase tracking-tighter text-white font-montserrat mb-6">
+                    Transparencia <span class="text-brand-orange">Absoluta</span>
+                </h2>
+                <p class="text-zinc-400 text-sm md:text-base leading-relaxed mb-8">
+                    Calculada bajo la normativa colombiana (Res. 810/2021). Ofrecemos dosis duales: <strong>40g</strong> adaptada para las necesidades de desarrollo de jóvenes atletas, y <strong>60g</strong> para adultos bajo estrés hipertrófico severo. No escondemos ingredientes bajo "mezclas patentadas".
+                </p>
+
+                <!-- Explicación Sellos Frontales (Educación al consumidor) -->
+                <div class="bg-brand-dark border border-brand-border p-6 rounded-xl space-y-6 relative overflow-hidden">
+                    <h4 class="text-white font-bold text-sm tracking-widest uppercase mb-4">Análisis de Etiquetado Frontal (INVIMA)</h4>
+                    
+                    <div class="flex items-start gap-4 relative z-10">
+                        <div class="w-12 h-12 flex-shrink-0 bg-black text-white flex items-center justify-center font-bold text-[8px] uppercase text-center leading-none border-2 border-white rounded-none clip-octagon">
+                            Exceso<br>Sodio
+                        </div>
+                        <div>
+                            <h5 class="text-brand-orange font-bold text-sm">¿Por qué el sello de Sodio?</h5>
+                            <p class="text-xs text-zinc-400 mt-1">La clara deshidratada concentra naturalmente el sodio del plasma celular. Aporta hasta 507mg, actuando como una potente solución de rehidratación oral (activación del simporte SGLT1) para el atleta post-sudoración extrema.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4 relative z-10">
+                        <div class="w-12 h-12 flex-shrink-0 bg-black text-white flex items-center justify-center font-bold text-[8px] uppercase text-center leading-none border-2 border-white rounded-none clip-octagon">
+                            Exceso<br>Azúcar
+                        </div>
+                        <div>
+                            <h5 class="text-brand-green font-bold text-sm">¿Por qué el sello de Azúcares?</h5>
+                            <p class="text-xs text-zinc-400 mt-1">Proviene exclusivamente de la dextrosa utilizada como excipiente tecnológico. Genera un leve pico insulínico post-entreno vital para frenar el catabolismo miofibrillar y recuperar glucógeno, sin representar un riesgo lipogénico en atletas.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Rectangulo Edulcorantes -->
+                    <div class="mt-4 border-2 border-white bg-black p-2 text-center text-white text-[10px] font-bold uppercase relative z-10">
+                        Contiene Edulcorantes - No Recomendable en Niños
+                    </div>
+                    <p class="text-[10px] text-zinc-500 mt-2 italic relative z-10">* Nota Legal: Advertencia obligatoria por el uso responsable de Sucralosa y Estevia. Esta formulación permite mantener un perfil calórico magro. El producto y su dosificación de 40g están completamente adaptados para jóvenes atletas en desarrollo físico.</p>
+                    
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FÓRMULA EXACTA (Ingredientes Completos) -->
+    <section id="ingredientes" class="py-20 bg-[#050505] border-t border-brand-border">
+        <div class="max-w-[1400px] mx-auto px-6 md:px-12 text-center reveal">
+            <h2 class="text-3xl font-black uppercase tracking-tighter text-white font-montserrat mb-10">Ingeniería <span class="text-gradient-orange">Exacta</span></h2>
+            
+            <div class="flex flex-wrap justify-center items-center gap-4 md:gap-8">
+                <!-- Data extraida de Formulación y Escalamiento.md -->
+                <div class="flex flex-col items-center p-4">
+                    <span class="text-4xl md:text-5xl font-black text-brand-green mb-1">62.97%</span>
+                    <span class="text-xs text-zinc-400 uppercase tracking-widest max-w-[150px]">Clara de Huevo Deshidratada</span>
+                </div>
+                <div class="hidden md:block w-px h-16 bg-brand-border self-center"></div>
+                <div class="flex flex-col items-center p-4">
+                    <span class="text-4xl md:text-5xl font-black text-white mb-1">12.21%</span>
+                    <span class="text-xs text-zinc-400 uppercase tracking-widest max-w-[150px]">Cocoa 100% Pura (Polifenoles)</span>
+                </div>
+                <div class="hidden md:block w-px h-16 bg-brand-border self-center"></div>
+                <div class="flex flex-col items-center p-4">
+                    <span class="text-4xl md:text-5xl font-black text-white mb-1">5.24%</span>
+                    <span class="text-xs text-zinc-400 uppercase tracking-widest max-w-[150px]">Leche en Polvo Deslactosada</span>
+                </div>
+                <div class="hidden md:block w-px h-16 bg-brand-border self-center"></div>
+                <div class="flex flex-col items-center p-4">
+                    <span class="text-4xl md:text-5xl font-black text-brand-orange mb-1">3.50%</span>
+                    <span class="text-xs text-zinc-400 uppercase tracking-widest max-w-[150px]">Estevia y Sucralosa</span>
+                </div>
+                <div class="hidden md:block w-px h-16 bg-brand-border self-center"></div>
+                <div class="flex flex-col items-center p-4">
+                    <span class="text-4xl md:text-5xl font-black text-white mb-1">0.35%</span>
+                    <span class="text-xs text-zinc-400 uppercase tracking-widest max-w-[150px]">Fosfato Tricálcico (Óseo)</span>
+                </div>
+            </div>
+
+            <div class="mt-12 inline-block border border-brand-border bg-[#0a0a0a] rounded-lg p-6 max-w-2xl mx-auto text-left">
+                <h4 class="text-white text-sm font-bold uppercase tracking-widest mb-3 border-b border-brand-border pb-2">Matriz de Excipientes Tecnológicos</h4>
+                <ul class="text-xs text-zinc-400 space-y-2">
+                    <li><strong class="text-zinc-200">8.40%</strong> Base de Endulzante (Dextrosa funcional y anticompactante)</li>
+                    <li><strong class="text-zinc-200">7.17%</strong> Módulo de Sabor (Arequipe y Vainilla)</li>
+                    <li><strong class="text-zinc-200">0.17%</strong> Goma Xantana (Estabilizante reológico para textura perfecta)</li>
+                </ul>
+                <p class="text-[10px] text-zinc-600 mt-4 uppercase tracking-widest text-center">*Valores referenciales del lote estándar. Sabor Chocolate / Arequipe.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CASOS DE USO Y DEPORTES -->
+    <section id="deportes" class="bg-brand-dark pt-24 pb-0 border-t border-brand-border">
+        <div class="max-w-[1400px] mx-auto px-6 md:px-12 mb-16 text-center md:text-left flex flex-col md:flex-row justify-between items-end gap-8 reveal">
+            <div>
+                <h2 class="text-3xl md:text-5xl font-black uppercase tracking-tighter leading-tight text-white font-montserrat">Para cada <span class="text-zinc-500">entrenamiento,</span><br><span class="text-brand-green">Para cada meta</span></h2>
+                <p class="text-sm text-zinc-400 mt-4 max-w-xl leading-relaxed mx-auto md:mx-0">
+                    Soporta la alta intensidad requerida por jóvenes atletas en desarrollo físico y competidores adultos sometidos a estrés hipertrófico severo. Recuperación garantizada.
+                </p>
+            </div>
+            
+            <!-- Iconos de Deportes -->
+            <div class="flex gap-4 justify-center">
+                <div class="w-12 h-12 rounded-full border border-brand-border bg-brand-card flex items-center justify-center text-zinc-400 hover:border-brand-green hover:text-brand-green transition-colors cursor-pointer" title="Fútbol">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 12 7 8"/><path d="m12 12 5-4"/><path d="m12 12-2 5"/><path d="m12 12 2 5"/><path d="M17 17 21 15"/><path d="M7 17 3 15"/></svg>
+                </div>
+                <div class="w-12 h-12 rounded-full border border-brand-border bg-brand-card flex items-center justify-center text-zinc-400 hover:border-brand-orange hover:text-brand-orange transition-colors cursor-pointer" title="Natación">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></svg>
+                </div>
+                <div class="w-12 h-12 rounded-full border border-brand-border bg-brand-card flex items-center justify-center text-zinc-400 hover:border-brand-green hover:text-brand-green transition-colors cursor-pointer" title="Baloncesto">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20"/><path d="M2 12a14.5 14.5 0 0 0 20 0"/><path d="M12 2a14.5 14.5 0 0 1 0 20"/><path d="M2 12a14.5 14.5 0 0 1 20 0"/></svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mosaico Responsivo de Imágenes -->
+        <div class="w-full grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 aspect-[2/1] md:aspect-[4/1] bg-black">
+            <!-- Imagen 1: Fútbol (ACTUALIZADA) -->
+            <div class="relative group overflow-hidden border-r border-brand-dark">
+                <img src="https://images.unsplash.com/photo-1511886929837-354d827aae26?auto=format&fit=crop&w=600&q=80" alt="Fútbol" class="w-full h-full object-cover opacity-40 grayscale group-hover:opacity-80 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700" />
+                <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                    <span class="text-brand-green font-bold tracking-widest text-xs uppercase">Fútbol</span>
+                </div>
+            </div>
+            
+            <!-- Imagen 2: Natación -->
+            <div class="relative group overflow-hidden border-r border-brand-dark hidden lg:block">
+                <img src="https://images.unsplash.com/photo-1530549387789-4c1017266635?auto=format&fit=crop&w=600&q=80" alt="Natación" class="w-full h-full object-cover opacity-40 grayscale group-hover:opacity-80 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700" />
+                <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                    <span class="text-brand-orange font-bold tracking-widest text-xs uppercase">Natación</span>
+                </div>
+            </div>
+
+            <!-- Imagen 3: Atletismo -->
+            <div class="relative group overflow-hidden border-r border-brand-dark">
+                <img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=600&q=80" alt="Atletismo" class="w-full h-full object-cover opacity-40 grayscale group-hover:opacity-80 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700" />
+                <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                    <span class="text-brand-green font-bold tracking-widest text-xs uppercase">Atletismo</span>
+                </div>
+            </div>
+
+            <!-- Imagen 4: Baloncesto (ACTUALIZADA) -->
+            <div class="relative group overflow-hidden border-r border-brand-dark">
+                <img src="https://images.unsplash.com/photo-1504450758481-7338eba7524a?auto=format&fit=crop&w=600&q=80" alt="Baloncesto" class="w-full h-full object-cover opacity-40 grayscale group-hover:opacity-80 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700" />
+                <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                    <span class="text-brand-orange font-bold tracking-widest text-xs uppercase">Baloncesto</span>
+                </div>
+            </div>
+
+            <!-- Imagen 5: Ciclismo -->
+            <div class="relative group overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1541625602330-2277a4c46182?auto=format&fit=crop&w=600&q=80" alt="Ciclismo" class="w-full h-full object-cover opacity-40 grayscale group-hover:opacity-80 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700" />
+                <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                    <span class="text-brand-green font-bold tracking-widest text-xs uppercase">Ciclismo</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER PREMIUM -->
+    <footer id="comunidad" class="bg-[#030303] pt-20 pb-8 border-t border-brand-border">
+        <div class="max-w-[1400px] mx-auto px-6 md:px-12">
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8 mb-16">
+                
+                <!-- Brand Info -->
+                <div class="lg:col-span-1">
+                    <h1 class="text-4xl font-black italic tracking-tighter text-white font-montserrat mb-4">
+                        KR<span class="text-brand-orange">E</span>O
+                    </h1>
+                    <p class="text-sm text-zinc-400 leading-relaxed mb-6">
+                        Suplementación basada en evidencia. Optimizando el rendimiento atlético a través de la superioridad bioquímica de la albúmina pura (DIAAS 1.45).
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#" aria-label="Instagram" class="w-10 h-10 rounded border border-brand-border flex items-center justify-center text-zinc-400 hover:text-brand-orange hover:border-brand-orange transition-colors"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg></a>
+                        <a href="#" aria-label="Twitter" class="w-10 h-10 rounded border border-brand-border flex items-center justify-center text-zinc-400 hover:text-brand-green hover:border-brand-green transition-colors"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg></a>
+                    </div>
+                </div>
+
+                <!-- Links 1 -->
+                <div>
+                    <h4 class="text-white font-bold tracking-widest text-xs uppercase mb-6">Información Científica</h4>
+                    <ul class="space-y-4 text-sm text-zinc-400">
+                        <li><a href="#ciencia" class="hover:text-brand-orange transition-colors">Dossier Fisiológico</a></li>
+                        <li><a href="#nutricion" class="hover:text-brand-orange transition-colors">Normativa INVIMA</a></li>
+                        <li><a href="#ingredientes" class="hover:text-brand-orange transition-colors">Formulación Base</a></li>
+                        <li><a href="#" class="hover:text-brand-orange transition-colors">Neuroplasticidad y Deporte</a></li>
+                    </ul>
+                </div>
+
+                <!-- Links 2 -->
+                <div>
+                    <h4 class="text-white font-bold tracking-widest text-xs uppercase mb-6">Comprar</h4>
+                    <ul class="space-y-4 text-sm text-zinc-400">
+                        <li><a href="#" class="hover:text-brand-green transition-colors">Tarro 1000g (Adultos)</a></li>
+                        <li><a href="#" class="hover:text-brand-green transition-colors">Sobres 40g (Jóvenes Atletas)</a></li>
+                        <li><a href="#" class="hover:text-brand-green transition-colors">Distribuidores Oficiales</a></li>
+                        <li><a href="#" class="hover:text-brand-green transition-colors">Política de Envíos</a></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter -->
+                <div class="lg:col-span-1">
+                    <h4 class="text-white font-bold tracking-widest text-xs uppercase mb-6">Unirse al Club KREO</h4>
+                    <p class="text-xs text-zinc-500 mb-4">Evidencia, nutrición y lanzamientos en tu correo.</p>
+                    <div class="flex">
+                        <input type="email" placeholder="Correo electrónico" class="bg-brand-card border border-brand-border text-white text-sm rounded-l px-4 py-3 w-full focus:outline-none focus:border-brand-orange transition-colors">
+                        <button class="bg-brand-orange text-white px-4 py-3 rounded-r font-bold hover:bg-white hover:text-black transition-colors" aria-label="Suscribirse">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Bottom Footer -->
+            <div class="pt-8 border-t border-brand-border flex flex-col md:flex-row items-center justify-between gap-4 text-xs font-medium text-zinc-600">
+                <p>&copy; 2026 KREO Nutrition Colombia. Todos los derechos reservados.</p>
+                <div class="flex gap-6">
+                    <a href="#" class="hover:text-zinc-300 transition-colors">Términos Legales</a>
+                    <a href="#" class="hover:text-zinc-300 transition-colors">Privacidad</a>
+                </div>
+            </div>
+            
+        </div>
+    </footer>
+
+    <!-- INTERACTIVIDAD CON JAVASCRIPT NATIVO -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // 1. Funcionalidad del Menú Móvil
+            const btn = document.getElementById('mobile-menu-btn');
+            const menu = document.getElementById('mobile-menu');
+            const links = document.querySelectorAll('.mobile-link');
+            const menuIcon = btn.querySelector('.menu-icon');
+            let isMenuOpen = false;
+
+            const toggleMenu = () => {
+                isMenuOpen = !isMenuOpen;
+                if(isMenuOpen) {
+                    menu.classList.remove('translate-x-full');
+                    document.body.style.overflow = 'hidden'; // Prevenir scroll trasero
+                    // Cambiar a icono 'X'
+                    menuIcon.innerHTML = '<line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line>';
+                } else {
+                    menu.classList.add('translate-x-full');
+                    document.body.style.overflow = 'auto'; // Restaurar scroll
+                    // Cambiar a icono Hamburguesa
+                    menuIcon.innerHTML = '<line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/>';
+                }
+            };
+
+            btn.addEventListener('click', toggleMenu);
+
+            links.forEach(link => {
+                link.addEventListener('click', () => {
+                    if(isMenuOpen) toggleMenu();
+                });
+            });
+
+            // 2. Lógica para el Toggle de Porciones Nutricionales (40g vs 60g)
+            const btn40g = document.getElementById('btn-40g');
+            const btn60g = document.getElementById('btn-60g');
+            const table40g = document.getElementById('table-40g');
+            const table60g = document.getElementById('table-60g');
+
+            btn40g.addEventListener('click', () => {
+                // Estilos botones
+                btn40g.classList.add('bg-brand-orange', 'text-black', 'shadow-[0_0_10px_rgba(255,107,0,0.3)]');
+                btn40g.classList.remove('bg-transparent', 'text-white');
+                
+                btn60g.classList.remove('bg-brand-green', 'text-black', 'shadow-[0_0_10px_rgba(181,255,0,0.3)]');
+                btn60g.classList.add('bg-transparent', 'text-white');
+
+                // Mostrar/Ocultar Tablas
+                table40g.classList.remove('hidden');
+                table60g.classList.add('hidden');
+            });
+
+            btn60g.addEventListener('click', () => {
+                // Estilos botones
+                btn60g.classList.add('bg-brand-green', 'text-black', 'shadow-[0_0_10px_rgba(181,255,0,0.3)]');
+                btn60g.classList.remove('bg-transparent', 'text-white');
+                
+                btn40g.classList.remove('bg-brand-orange', 'text-black', 'shadow-[0_0_10px_rgba(255,107,0,0.3)]');
+                btn40g.classList.add('bg-transparent', 'text-white');
+
+                // Mostrar/Ocultar Tablas
+                table60g.classList.remove('hidden');
+                table40g.classList.add('hidden');
+            });
+
+
+            // 3. Animaciones de "Aparición" (Fade-in-up) al hacer scroll usando IntersectionObserver
+            const revealElements = document.querySelectorAll('.reveal');
+            
+            const revealOptions = {
+                threshold: 0.15,
+                rootMargin: "0px 0px -50px 0px"
+            };
+
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, revealOptions);
+
+            revealElements.forEach(el => {
+                revealObserver.observe(el);
+            });
+
+            // 4. Navbar background opacity on scroll
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('bg-brand-dark/95', 'shadow-lg');
+                    navbar.classList.remove('bg-brand-dark/80');
+                } else {
+                    navbar.classList.add('bg-brand-dark/80');
+                    navbar.classList.remove('bg-brand-dark/95', 'shadow-lg');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
